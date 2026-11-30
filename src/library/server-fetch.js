@@ -1,7 +1,10 @@
 const API_BASE_URL = "http://localhost:4000/api/v1";
 
 export default async function serverFetch({ endpoint, method = "GET", body = undefined }) {
-	const response = await fetch(API_BASE_URL + endpoint, {
+
+	const endpointToFetch = endpoint.startsWith("http") ? endpoint : API_BASE_URL + endpoint
+
+	const response = await fetch(endpointToFetch, {
 		method,
 		...(method === "POST" && {
 			headers: { "Content-Type": "application/json" },
