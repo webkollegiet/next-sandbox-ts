@@ -5,6 +5,7 @@ import { revalidatePath } from "next/cache";
 import { cookies } from "next/headers";
 
 export async function getAllAnimals() {
+	"use cache";
 	return await serverFetch({ endpoint: "/animals" });
 }
 
