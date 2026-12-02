@@ -7,7 +7,7 @@ import serverFetch from "@/library/server-fetch";
 import z from "zod";
 
 export default async function loginAction(prevState, formData) {
-	const cookieStore = await cookies()
+
 
 	// const username = formData.get("username")
 	// const password = formData.get("password")
@@ -22,26 +22,23 @@ export default async function loginAction(prevState, formData) {
 		};
 	}
 
-	
-		const data = await serverFetch({
-			endpoint: "http://localhost:4000/auth/token",
-			method: "POST",
-			body: {
-				username: validated.data.username,
-				password: validated.data.password
-			}
-		})
+	const data = await serverFetch({
+		endpoint: "http://localhost:4000/auth/token",
+		method: "POST",
+		body: {
+			username: validated.data.username,
+			password: validated.data.password
+		}
+	});
 
+	console.log(data);
 
-		console.log(data);
+	const cookieStore = await cookies();
+	cookieStore.set("token", data.token, {
+		maxAge: 3600,
+		sameSite: "strict",
+		httpOnly: true,
+	});
 
-		cookieStore.set("token", data.token, {
-			maxAge: 3600,
-			sameSite: "strict",
-		})
-		cookieStore.set("hemmelighed", "Det er snart jul!!! Shhh!!!")
-		
-		redirect("/admin")
-
-
+	redirect("/admin");
 }
