@@ -20,11 +20,12 @@ export default async function serverFetch({ endpoint, method = "GET", body = und
 	if (!response.ok)
 		throw new Error("API_RESPONSE_NOT_OK");
 
-	console.log(response)
-
 	const contentType = response.headers.get("content-type");
 	if (contentType && contentType.includes("application/json"))
 		return await response.json();
+
+	if (contentType && contentType.includes("text/plain"))
+		return await response.text();
 
 	return true;
 }

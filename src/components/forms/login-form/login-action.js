@@ -31,8 +31,6 @@ export default async function loginAction(prevState, formData) {
 		}
 	});
 
-	console.log(data);
-
 	const cookieStore = await cookies();
 	cookieStore.set("token", data.token, {
 		maxAge: 3600,

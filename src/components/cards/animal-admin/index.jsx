@@ -4,7 +4,9 @@ import { deleteSingleAnimal } from "@/data-access-layer/animals";
 
 export default function AnimalAdminCard({ animal }) {
 	async function handleDelete() {
-		console.log(await deleteSingleAnimal(animal.id));
+		if (confirm("Er du sikker på, du vil slette " + animal.name + "?")) {
+			await deleteSingleAnimal(animal.id);
+		}
 	}
 
 	return (
