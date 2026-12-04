@@ -4,7 +4,7 @@ import newsletterAction from "./newsletter-action";
 
 export default function NewsletterForm() {
 	const [formState, formAction, pending] = useActionState(newsletterAction, { name: "", email: "" });
-	console.log(formState)
+	
 	return (
 		<form action={formAction} className="col-span-6 flex gap-4 items-center">
 			<div>
